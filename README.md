@@ -4,6 +4,7 @@
   <a href="https://arxiv.org/abs/2610.07207"><img src="https://img.shields.io/badge/arXiv-2610.07207-b31b1b?style=flat&amp;logo=arxiv&amp;logoColor=white" alt="arXiv: 2610.07207"></a>
   <a href="https://drmoet.github.io/"><img src="https://img.shields.io/badge/🌐%20Website-drmoet.github.io-1473e6?style=flat" alt="Website: drmoet.github.io"></a>
   <a href="https://huggingface.co/TonyTeng/DRMoET"><img src="https://img.shields.io/badge/🤗%20Models-DRMoET-f5b928?style=flat" alt="Models (training checkpoints): DRMoET on Hugging Face"></a>
+  <a href="https://huggingface.co/datasets/TonyTeng/DRMoET_data"><img src="https://img.shields.io/badge/🤗%20Data-tokenized%20DCLM-f5b928?style=flat" alt="Data (tokenized DCLM shards): DRMoET_data on Hugging Face"></a>
 </p>
 
 <p align="center">
@@ -53,6 +54,14 @@ bash scripts/miscellaneous/install.sh      # or: sbatch scripts/miscellaneous/in
 ## Data
 
 We pretrain on DCLM, tokenized with the Pythia tokenizer (`EleutherAI/pythia-12b`). The tokenized Megatron `.bin/.idx` shards are expected under `$SSD_DATASET/tokenized/EleutherAI/pythia-12b`.
+
+The shards we trained on (308.6B tokens, 622 GB) are available at [TonyTeng/DRMoET_data](https://huggingface.co/datasets/TonyTeng/DRMoET_data):
+
+```bash
+huggingface-cli download TonyTeng/DRMoET_data --repo-type dataset --local-dir $SSD_DATASET/tokenized
+```
+
+To download and tokenize DCLM yourself instead:
 
 ```bash
 sbatch scripts/dataset/download_local.slurm
